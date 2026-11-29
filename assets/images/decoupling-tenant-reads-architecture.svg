@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="100%" role="img" aria-labelledby="diagram-title diagram-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" width="100%" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">Decoupling Multi-Tenant Read Availability Architecture</title>
-  <desc id="diagram-desc">Architecture diagram showing Data Producer compiling tenant snapshots and uploading to AWS S3 cloud relay, and Tenant Workload polling manifests, decrypting snapshots to local disk, and performing atomic memory swaps for local reads.</desc>
+  <desc id="diagram-desc">Architecture diagram showing Data Producer compiling tenant snapshots to AWS S3 cloud relay, and Tenant Workload asynchronously polling manifests, decrypting snapshots, and swapping state in memory for local reads.</desc>
 
   <defs>
     <style>
       .font { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
       .code-font { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-      .zone { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #64748b; text-anchor: middle; }
-      .box-title { font-size: 13px; font-weight: 600; fill: #1f2937; text-anchor: middle; }
-      .box-sub { font-size: 10.5px; font-weight: 400; fill: #64748b; text-anchor: middle; }
-      .relay-title { font-size: 14px; font-weight: 700; fill: #14532d; text-anchor: middle; }
-      .code-txt { font-size: 11px; fill: #1f5c34; font-weight: 500; }
-      .lbl-green { font-size: 11px; font-weight: 600; fill: #1f5c34; }
-      .lbl-muted { font-size: 10px; font-weight: 400; fill: #64748b; }
-      .step-num { font-size: 11px; font-weight: 700; fill: #1f5c34; }
-      .step-title { font-size: 11.5px; font-weight: 600; fill: #1f2937; text-anchor: middle; }
+      .zone { font-size: 12.5px; font-weight: 700; letter-spacing: 1.1px; fill: #64748b; text-anchor: middle; }
+      .box-title { font-size: 14.5px; font-weight: 600; fill: #1f2937; text-anchor: middle; }
+      .box-sub { font-size: 12px; font-weight: 400; fill: #64748b; text-anchor: middle; }
+      .relay-title { font-size: 15px; font-weight: 700; fill: #14532d; text-anchor: middle; }
+      .code-txt { font-size: 12.5px; fill: #1f5c34; font-weight: 600; }
+      .lbl-green { font-size: 12.5px; font-weight: 600; fill: #1f5c34; text-anchor: middle; }
+      .lbl-muted { font-size: 11px; font-weight: 400; fill: #64748b; }
+      .step-title { font-size: 14px; font-weight: 600; fill: #1f2937; text-anchor: middle; }
+      .legend-txt { font-size: 11.5px; font-weight: 400; fill: #475569; }
     </style>
 
     <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
@@ -23,76 +23,73 @@
   </defs>
 
   
-  <rect width="840" height="480" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" />
+  <rect width="680" height="460" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" />
 
   
-  <rect x="140" y="32" width="560" height="96" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
-  <text x="420" y="52" class="font zone">DATA PRODUCER (SERVER)</text>
+  <rect x="20" y="20" width="640" height="110" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="340" y="40" class="font zone">DATA PRODUCER (SERVER)</text>
 
   
-  <rect x="160" y="62" width="150" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-  <text x="235" y="84" class="font box-title">Primary Database</text>
-  <text x="235" y="100" class="font box-sub">Writes &amp; Outbox / CDC</text>
+  <rect x="36" y="52" width="180" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="126" y="76" class="font box-title">Primary Database</text>
+  <text x="126" y="96" class="font box-sub">Writes &amp; Outbox / CDC</text>
 
-  <path d="M 310 88 H 342" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-green)" />
+  <path d="M 216 83 H 244" fill="none" stroke="#1f5c34" stroke-width="1.5" marker-end="url(#arrow-green)" />
 
-  <rect x="345" y="62" width="160" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-  <text x="425" y="84" class="font box-title">Snapshot Compiler</text>
-  <text x="425" y="100" class="font box-sub">Per-Tenant State Assembly</text>
+  <rect x="250" y="52" width="180" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="340" y="76" class="font box-title">Snapshot Compiler</text>
+  <text x="340" y="96" class="font box-sub">Per-Tenant State Assembly</text>
 
-  <path d="M 505 88 H 537" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow-green)" />
+  <path d="M 430 83 H 458" fill="none" stroke="#1f5c34" stroke-width="1.5" marker-end="url(#arrow-green)" />
 
-  <rect x="540" y="62" width="145" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-  <text x="612" y="84" class="font box-title">Isolated Snapshot</text>
-  <text x="612" y="100" class="font box-sub">AES-256 Encrypted</text>
-
-  
-  <path d="M 420 128 V 166" fill="none" stroke="#1f5c34" stroke-width="1.75" marker-end="url(#arrow-green)" />
-  <rect x="290" y="137" width="260" height="20" rx="4" fill="#ffffff" />
-  <text x="420" y="151" class="font lbl-green" text-anchor="middle">Uploads Immutable Payload &amp; Signed Manifest</text>
+  <rect x="464" y="52" width="180" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="554" y="76" class="font box-title">Isolated Snapshot</text>
+  <text x="554" y="96" class="font box-sub">AES-256 Encrypted</text>
 
   
-  <rect x="140" y="170" width="560" height="110" rx="8" fill="#f0f7f2" stroke="#1f5c34" stroke-width="2" />
-  <text x="420" y="193" class="font relay-title">CLOUD RELAY (AWS S3)</text>
+  <path d="M 340 130 V 162" fill="none" stroke="#1f5c34" stroke-width="1.75" marker-end="url(#arrow-green)" />
+  <rect x="190" y="137" width="300" height="20" rx="4" fill="#ffffff" />
+  <text x="340" y="151" class="font lbl-green">Uploads Immutable Payload &amp; Signed Manifest</text>
 
   
-  <rect x="165" y="204" width="510" height="28" rx="4" fill="#ffffff" stroke="#c8e6c9" stroke-width="1" />
-  <text x="180" y="222" class="code-font code-txt">s3://bucket/tenants/{tenant_hash}/manifest.json</text>
-  <text x="660" y="222" class="font lbl-muted" text-anchor="end">Mutable (ETag Polled)</text>
-
-  <rect x="165" y="238" width="510" height="28" rx="4" fill="#ffffff" stroke="#c8e6c9" stroke-width="1" />
-  <text x="180" y="256" class="code-font code-txt">s3://bucket/tenants/{tenant_hash}/snapshots/v1042.bin.enc</text>
-  <text x="660" y="256" class="font lbl-muted" text-anchor="end">Immutable Payload</text>
+  <rect x="20" y="166" width="640" height="114" rx="8" fill="#f0f7f2" stroke="#1f5c34" stroke-width="2" />
+  <text x="340" y="188" class="font relay-title">CLOUD RELAY (AWS S3)</text>
 
   
-  <path d="M 420 280 V 318" fill="none" stroke="#1f5c34" stroke-width="1.75" marker-end="url(#arrow-green)" />
-  <rect x="270" y="289" width="300" height="20" rx="4" fill="#ffffff" />
-  <text x="420" y="303" class="font lbl-green" text-anchor="middle">Async ETag Polling &amp; Sync via Presigned URL</text>
+  <rect x="36" y="200" width="608" height="32" rx="4" fill="#ffffff" stroke="#c8e6c9" stroke-width="1" />
+  <text x="48" y="221" class="code-font code-txt">/tenants/{tenant_hash}/manifest.json</text>
+  <text x="632" y="221" class="font lbl-muted" text-anchor="end">Signed Manifest (ETag Polled)</text>
+
+  <rect x="36" y="238" width="608" height="32" rx="4" fill="#ffffff" stroke="#c8e6c9" stroke-width="1" />
+  <text x="48" y="259" class="code-font code-txt">/tenants/{tenant_hash}/snapshots/1042.bin.enc</text>
+  <text x="632" y="259" class="font lbl-muted" text-anchor="end">Immutable Payload</text>
 
   
-  <rect x="140" y="322" width="560" height="126" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
-  <text x="420" y="342" class="font zone">TENANT WORKLOAD (LOCAL CONSUMER)</text>
+  <path d="M 340 280 V 312" fill="none" stroke="#1f5c34" stroke-width="1.75" marker-end="url(#arrow-green)" />
+  <rect x="180" y="287" width="320" height="20" rx="4" fill="#ffffff" />
+  <text x="340" y="301" class="font lbl-green">ETag Polling &amp; Sync via Scoped Presigned URL</text>
 
   
-  <rect x="160" y="352" width="150" height="80" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-  <text x="235" y="374" class="font step-title">1. Pre-Flight Check</text>
-  <text x="235" y="393" class="font box-sub">Verify Signature &amp;</text>
-  <text x="235" y="408" class="font box-sub">SHA-256 Checksum</text>
-
-  <path d="M 310 392 H 342" fill="none" stroke="#1f5c34" stroke-width="1.5" marker-end="url(#arrow-green)" />
-
-  <rect x="345" y="352" width="150" height="80" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-  <text x="420" y="374" class="font step-title">2. Local Storage</text>
-  <text x="420" y="393" class="font box-sub">Decrypt with DEK to</text>
-  <text x="420" y="408" class="font box-sub">Local Disk Snapshot</text>
-
-  <path d="M 495 392 H 527" fill="none" stroke="#1f5c34" stroke-width="1.5" marker-end="url(#arrow-green)" />
-
-  <rect x="530" y="352" width="155" height="80" rx="6" fill="#f0f7f2" stroke="#1f5c34" stroke-width="1.75" />
-  <text x="607" y="374" class="font step-title" fill="#14532d">3. Atomic RAM Swap</text>
-  <text x="607" y="393" class="font box-sub">Lock-Free State Tree</text>
-  <text x="607" y="408" class="font lbl-green" text-anchor="middle">Sub-ms Local Reads</text>
+  <rect x="20" y="316" width="640" height="110" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="340" y="336" class="font zone">TENANT WORKLOAD (LOCAL CONSUMER)</text>
 
   
-  <line x1="140" y1="460" x2="700" y2="460" stroke="#e2e8f0" stroke-width="1" />
+  <rect x="36" y="348" width="180" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="126" y="371" class="font step-title">1. Pre-Flight Check</text>
+  <text x="126" y="390" class="font box-sub">Verify Ed25519 &amp; SHA-256</text>
+
+  <path d="M 216 380 H 244" fill="none" stroke="#1f5c34" stroke-width="1.5" marker-end="url(#arrow-green)" />
+
+  <rect x="250" y="348" width="180" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="340" y="371" class="font step-title">2. Local Storage</text>
+  <text x="340" y="390" class="font box-sub">Decrypt DEK to Local Disk</text>
+
+  <path d="M 430 380 H 458" fill="none" stroke="#1f5c34" stroke-width="1.5" marker-end="url(#arrow-green)" />
+
+  <rect x="464" y="348" width="180" height="64" rx="6" fill="#f0f7f2" stroke="#1f5c34" stroke-width="1.75" />
+  <text x="554" y="371" class="font step-title" fill="#14532d">3. Atomic Memory Swap</text>
+  <text x="554" y="390" class="font box-sub" fill="#1f5c34">Sub-ms Local Reads</text>
+
+  
+  <line x1="20" y1="438" x2="660" y2="438" stroke="#e2e8f0" stroke-width="1" />
 </svg>
