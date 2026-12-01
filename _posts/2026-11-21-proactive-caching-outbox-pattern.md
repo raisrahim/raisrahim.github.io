@@ -57,7 +57,7 @@ This fallback is **strictly read-only**: it returns the data directly without wr
 
 ## Comparing Sync Options
 
-There are three common ways to keep an RDBMS and an in-memory store in sync: direct dual writes, log-based CDC, or a scheduled Outbox poller.
+There are three common ways to keep an RDBMS and an in-memory store in sync: direct dual writes, direct log-based CDC, or the Outbox pattern.
 
 ### 1. Why Not Direct Dual Writes?
 Writing to both the RDBMS and the in-memory store inside one request looks simple, but data mismatch happens easily:
@@ -68,18 +68,18 @@ Writing to both the RDBMS and the in-memory store inside one request looks simpl
 
 Because both stores do not share one transaction, direct dual writes always carry a risk of silent data drift.
 
-### 2. Why Polling Instead of CDC?
-Log-based Change Data Capture (CDC), such as Debezium, works well for large streaming pipelines, but on an RDBMS it introduces a major operational risk: **transaction log retention and disk growth**.
+### 2. Why Outbox Pattern instead of CDC ?
+Log-based Change Data Capture (CDC), such as Debezium, streams changes directly from RDBMS transaction logs (WAL in PostgreSQL, binary logs in MySQL). However, relying directly on database transaction logs introduces a major database operational risk: **transaction log retention and disk growth**.
 
-CDC reads from database transaction logs (such as WAL in PostgreSQL, transaction or archive logs in SQL Server and Oracle, or binary logs in MySQL). If the CDC consumer stays down for too long, the database faces a hard trade-off: either keep holding cluster-wide logs until the primary disk fills up, or expire and invalidate the log position (such as hitting `max_slot_wal_keep_size` in PostgreSQL or binlog expiry in MySQL). Once that happens, the sync pipeline breaks and usually requires manual recovery or a full re-snapshot.
+If a CDC consumer stalls or goes down, the database retains transaction logs across the entire cluster. This creates a hard trade-off: either hold logs until the primary disk fills up, or expire the log position (such as hitting `max_slot_wal_keep_size` in PostgreSQL). Expiring the position breaks the pipeline and usually requires manual recovery or a full re-snapshot.
 
-With a scheduled poller, the impact stays contained. If the worker goes down, the RDBMS keeps running normally, pending events wait in one table, and syncing resumes automatically once the worker comes back. Polling still needs regular cleanup and table maintenance (such as autovacuum in PostgreSQL) to prevent table bloat, but it avoids unbounded log growth across the whole database.
+The **Outbox pattern** shifts synchronization logic into an explicit outbox table written inside the application's ACID transaction. This keeps failure containment inside an application table rather than the database engine: if the relay stops, database transaction logs rotate normally, pending events wait safely in the outbox table, and the application retains full control over payload structure (such as combined resource-level snapshots) without depending on database log retention.
 
 | Sync Approach | Consistency Risk | Risk to RDBMS Disk | Operational Complexity |
 | :--- | :--- | :--- | :--- |
-| **Direct Dual Writes** | High (data drift) | Low | Low |
-| **Outbox + CDC** | Low (transactional) | High (log growth / broken offset) | High |
-| **Outbox + Poller** | Low (transactional) | Manageable (table bloat if cleanup lags) | Low |
+| **Direct Dual Writes** | High (silent data drift) | Low | Low |
+| **Log-Based CDC** | Low (transactional log order) | High (unbounded log retention / broken offset) | High (CDC connectors & streaming pipeline) |
+| **Outbox Pattern** | Low (transactional outbox) | Manageable (table bloat if cleanup lags) | Low (application table + lightweight relay) |
 
 ## 4 Important Things for Production
 
