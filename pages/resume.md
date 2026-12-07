@@ -4,16 +4,16 @@ title: "Resume | Muhammad Rais Rahim"
 display_title: Resume
 permalink: /resume.html
 description: >-
-  Resume of Muhammad Rais Rahim — Principal Software Engineer & Systems Architect with 15+ years designing low-latency distributed systems, Java/Kafka backends, and multi-region cloud platforms.
+  Resume of Muhammad Rais Rahim — Engineering Leader & Senior Software Engineer with 15+ years designing low-latency distributed systems, Java and Spring Boot backends, Kafka-based event-driven systems, and multi-region cloud platforms.
 ---
 
-<span class="page-description resume-download">A career overview covering software architecture, distributed systems, and engineering leadership. [Download PDF](/assets/Muhammad-Rais-Rahim-Resume.pdf).</span>
+<span class="page-description resume-download">A career overview covering software architecture, distributed systems, and engineering leadership.</span>
 
 ---
 
 ### Muhammad Rais Rahim
 {:.resume-name}
-**Principal Software Engineer & Systems Architect**<br>
+**Engineering Leader & Senior Software Engineer**<br>
 <span class="resume-meta">Jakarta, Indonesia · Remote (APAC, EU, Middle East)</span><br>
 <div class="resume-contact" aria-label="Contact links">
   <a aria-label="Email" title="Email" href="mailto:{{ site.email | escape }}">
@@ -38,7 +38,7 @@ description: >-
 
 ## Summary
 
-**Principal Software Engineer & Systems Architect** with {{ site.experience_years }}+ years of experience designing and shipping low-latency, fault-tolerant distributed systems across enterprise platforms, banking, fintech, insurance, and airport operations. Proven track record scaling multi-region cloud architectures across APAC, EU, and NA while remaining deeply hands-on in **Java (Spring), event-driven architecture (Kafka), and low-latency data stores (Valkey, PostgreSQL)**. Bridges technical execution with team leadership, architectural and SDLC governance.
+**Engineering Leader & Senior Software Engineer** with {{ site.experience_years }}+ years of experience designing and shipping low-latency, fault-tolerant distributed systems across enterprise platforms, banking, fintech, insurance, and airport operations. Proven track record scaling multi-region cloud architectures across APAC, EU, and NA while remaining deeply hands-on in **Java (Spring Boot), event-driven architecture (Kafka), software architecture, and low-latency data stores (Redis, PostgreSQL)**. Bridges technical execution with team leadership and SDLC governance.
 
 ---
 
@@ -46,7 +46,7 @@ description: >-
 
 - **Architecture:** Distributed Systems, Event-Driven Architecture (EDA), Microservices, Modular Monoliths, REST APIs, Outbox Pattern.
 - **Backend:** Java (Spring Boot, Spring Cloud, JavaEE), Apache Kafka, Apache Camel, JPA/Hibernate.
-- **Databases & Caching:** PostgreSQL, Valkey / Redis, MS SQL Server, Oracle, MySQL.
+- **Databases & Caching:** PostgreSQL, Redis, MS SQL Server, Oracle, MySQL.
 - **Cloud & DevOps:** Kubernetes, Docker, AWS (S3), GitLab CI/CD, Linux.
 - **Frontend:** ReactJS, VueJS.
 - **Leadership & Governance:** Hiring & Mentorship, Design Reviews, SDLC Governance, Risk Management.
