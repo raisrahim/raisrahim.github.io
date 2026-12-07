@@ -7,7 +7,7 @@ description: >-
   Resume of Muhammad Rais Rahim — Engineering Leader & Senior Software Engineer with 15+ years designing low-latency distributed systems, Java and Spring Boot backends, Kafka-based event-driven systems, and multi-region cloud platforms.
 ---
 
-<span class="page-description resume-download">A career overview covering software architecture, distributed systems, and engineering leadership.</span>
+<span class="page-description resume-download">A career overview covering software architecture, distributed systems, and engineering leadership. [Download PDF](/assets/Muhammad-Rais-Rahim-Resume.pdf).</span>
 
 ---
 
