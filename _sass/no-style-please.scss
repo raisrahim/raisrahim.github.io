@@ -439,6 +439,28 @@ div.highlighter-rouge code {
   white-space: pre;
 }
 
+div.language-json .highlight {
+  .p {
+    color: #64748b;
+  }
+
+  .nl {
+    color: #2563eb;
+  }
+
+  .s2 {
+    color: #b45309;
+  }
+
+  .mi {
+    color: #7c3aed;
+  }
+
+  .kc {
+    color: #dc2626;
+  }
+}
+
 p code,
 li code {
   background: var(--panel);
