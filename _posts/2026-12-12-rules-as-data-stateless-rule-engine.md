@@ -5,211 +5,334 @@ description: "Why generic BRMS platforms are too heavy for simple boolean checks
 tags: ["software-engineering", "system-design", "architecture", "rules-engine"]
 ---
 
-Business rules—such as access permissions, risk checks, or eligibility policies—often change faster than core application features. When rules are written as `if/else` conditions, each policy update requires a code change, review, test cycle, and deployment.
+Business rules change more often than application features.
 
-Configuration files help for individual thresholds, but policy combinations and new attributes can still require code releases. Teams facing this bottleneck often consider a full Business Rules Management System (BRMS). For a simple, single-pass `true` or `false` decision, that can trade slow deployments for substantial platform complexity.
+For example, a company may need to change customer eligibility, access permissions, pricing conditions, or transaction limits. These changes should not always require a new application release.
 
-A lighter alternative is to treat **rules as data and evaluation as a pure function**: store structured rule definitions, compile them into immutable Abstract Syntax Trees (ASTs), and evaluate pre-hydrated facts through a stateless function.
+One common approach is to put conditions directly in the code using `if/else` statements. This works well for simple cases, but becomes harder to maintain when rules change frequently.
 
-## The Release Bottleneck vs. Platform Bloat
+Another option is to use a Business Rules Management System (BRMS). However, a full BRMS can be too complex for applications that only need to evaluate conditions.
 
-Before looking at the internal design, it helps to compare where a stateless rule engine sits between hardcoded logic and a universal BRMS:
+There is another approach: **store rules as data and evaluate them using a stateless rule engine.**
 
-| Dimension | Hardcoded Conditionals | Universal Enterprise BRMS | Stateless Rule Engine |
-| :--- | :--- | :--- | :--- |
-| **Where logic lives** | Compiled application code | Vendor DSL or complex DMN tables | Structured rule data (JSON AST or sandboxed expressions) |
-| **How rules change** | Full SDLC code release required | Heavy rule repository and governance workflow | Data update with validation and in-memory reload |
+## 1. The Basic Idea
 
-Many full BRMS platforms support stateful working memory and multi-fact inferencing. Firing one rule can change shared facts and trigger further rules in a chain.
+The main idea is to separate business rules from application code.
 
-Simple checks—such as Attribute-Based Access Control (ABAC) or eligibility screening—have no cascading state change. A stateful inference engine adds learning, memory, and debugging costs to a problem that usually needs only one pass over immutable facts.
+A rule is stored as a structured definition. The application loads this definition and compiles it into an internal structure that can be evaluated efficiently.
 
-## Inverting the Model: Rules as Data, Evaluation as a Pure Function
+The process has three main steps:
 
-The main design shift is replacing mutable working memory with a clear boundary between **rule definition** (data) and **rule evaluation** (a pure function).
+1. **Rule Definition** – Business rules are stored as structured data or expressions.
+2. **Rule Compilation** – The definition is validated and converted into an internal representation, such as an Abstract Syntax Tree (AST).
+3. **Rule Evaluation** – The engine evaluates the compiled rule against input facts.
+
+The overall flow looks like this:
 
 ```text
-[Policy Definition] ──> [Validator & AST Compiler] ──> [Immutable Rule AST]
-                                                                │
-[Domain Data] ────────> [Context Assembler] ──> [Immutable Facts] ──┼──> [Pure Evaluator] ──> true / false
-
+Business Rule
+     |
+     v
+ Rule Definition
+     |
+     v
+Validation & Compilation
+     |
+     v
+ Compiled AST
+     |
+     v
+ Stateless Evaluation
+     |
+     v
+Decision + Reason
 ```
 
-In this design, the evaluation runtime works as a pure, deterministic function:
+The important part is that the rule definition can change without changing or redeploying the application code.
 
-$$\text{Evaluate}(\text{ImmutableRuleAST}, \text{ImmutableFactContext}) \longrightarrow \texttt{true} \mid \texttt{false}$$
+## 2. Define Rules as JSON
 
-The evaluation path is stateless; policy storage, fact sources, and cache lifecycle remain stateful concerns. The output is intentionally a simple boolean. A reason code or matched-rule ID should be a separate output or audit record, not hidden evaluation state.
+A rule can be represented using a simple JSON structure.
 
-Removing mutable state from the evaluation path brings three clear benefits:
-
-* **Thread-safe:** Immutable inputs can be evaluated concurrently without locks.
-* **Predictable speed:** Evaluation performs no I/O and is bounded by the AST size and shape.
-* **Easy to test:** Policy updates can be tested using plain JSON fact inputs in unit tests or admin preview tools before turning a rule version on.
-
-## Logical Components Inside the Engine
-
-A clean logical design separates rule authoring, fact preparation, and tree evaluation into distinct steps inside the application boundary.
-
-### 1. Rule Representation and AST Compilation
-
-To avoid running unsafe scripts on hot request paths, rules are saved as structured data. Depending on who writes the policies, teams usually pick one of two formats:
-
-* **Structured Condition Trees (JSON DSL):** Rules are saved as nested logical nodes (`AND`, `OR`) and leaf comparison nodes (`field`, `operator`, `value`). This format is easy to validate statically and maps cleanly to admin rule-builder forms.
-* **Sandboxed Expression Languages:** Lightweight expression engines (such as Google CEL or restricted expression evaluators) allow short math and boolean strings while blocking reflection, system calls, and unbounded execution.
-
-Raw rule text should not be parsed on every request. When a policy becomes active, compile it once into an in-memory **Abstract Syntax Tree (AST)**.
-
-For an ABAC access check on a user profile, a structured rule definition looks like this:
+For example, imagine a rule that allows a transaction only when the customer is active and the transaction amount is below a certain limit.
 
 ```json
 {
-  "schema_version": "1.0",
-  "policy_code": "INTERNAL_PORTAL_ACCESS",
-  "version": 3,
-  "status": "ACTIVE",
-  "expression": {
-    "logical_operator": "AND",
+  "operator": "ALL",
+  "conditions": [
+    {
+      "field": "customer.status",
+      "operator": "EQUALS",
+      "value": "ACTIVE"
+    },
+    {
+      "field": "transaction.amount",
+      "operator": "LESS_THAN",
+      "value": 10000000
+    }
+  ]
+}
+```
+
+The `operator` field controls how the conditions are combined.
+
+- `ALL` means every condition must be true.
+- `ANY` means at least one condition must be true.
+
+We can also support nested conditions. For example, a transaction may be allowed when the customer is active and either belongs to a trusted group or has special approval.
+
+```json
+{
+  "operator": "ALL",
+  "conditions": [
+    {
+      "field": "customer.status",
+      "operator": "EQUALS",
+      "value": "ACTIVE"
+    },
+    {
+      "operator": "ANY",
+      "conditions": [
+        {
+          "field": "customer.group",
+          "operator": "EQUALS",
+          "value": "TRUSTED"
+        },
+        {
+          "field": "transaction.approved",
+          "operator": "EQUALS",
+          "value": true
+        }
+      ]
+    }
+  ]
+}
+```
+
+Using fixed field names makes the JSON structure easier to define, validate, document, and maintain.
+
+The rule definition is then compiled into an AST. During compilation, the engine can perform several checks:
+
+- Validate the JSON structure.
+- Check whether the operators are supported.
+- Check whether field types are compatible with the operators.
+- Convert the definition into an internal structure ready for evaluation.
+
+This validation should happen before a rule becomes active, not every time the rule is evaluated.
+
+## 3. Support Expression-Based Rules
+
+JSON is useful for APIs, configuration, and visual rule builders. However, writing deeply nested JSON can become difficult when rules contain many conditions.
+
+An alternative is to support an expression language such as **Google Common Expression Language (CEL)**.
+
+For example, the same business rule can be written as:
+
+```text
+customer.status == "ACTIVE" &&
+(
+    customer.group == "TRUSTED" ||
+    transaction.approved == true
+) &&
+transaction.amount < 10000000
+```
+
+This is easier to read and write, especially for developers who are familiar with programming expressions.
+
+The important thing is that CEL does not need to become the rule engine itself.
+
+We can use CEL as an alternative input format and convert its parsed AST into our own canonical AST.
+
+```text
+       Rule Definition
+              |
+       +------+------+
+       |             |
+       v             v
+    JSON DSL        CEL
+       |             |
+       v             v
+    Parser       CEL Parser
+       |             |
+       +------+------+
+              |
+              v
+        Canonical AST
+              |
+              v
+       Stateless Engine
+```
+
+This approach keeps the internal engine independent from the expression syntax.
+
+The canonical AST remains the main format used for validation, evaluation, versioning, and explanation.
+
+Not every CEL feature needs to be supported. We can define a supported subset and reject expressions that cannot be represented by our internal structure. This prevents different expression formats from producing unexpected evaluation results.
+
+## 4. Separate Facts from Rule Evaluation
+
+The rule engine should not be responsible for retrieving data.
+
+For example, a rule may need customer status, transaction amount, account type, or user roles.
+
+The application should prepare this information before calling the engine. I call this process **fact hydration**.
+
+```text
+Application
+    |
+    v
+Load Required Data
+    |
+    v
+Build Facts
+    |
+    v
+Rule Engine
+    |
+    v
+Decision
+```
+
+The engine only receives the facts it needs.
+
+It should not call a database, REST API, or external service during evaluation.
+
+This separation keeps the evaluator simple and predictable. It also makes the engine easier to test because the same facts and rules should always produce the same result.
+
+## 5. Stateless Rule Evaluation
+
+The evaluator should be a pure function:
+
+```text
+Evaluate(AST, Facts) -> EvaluationResult
+```
+
+It receives a compiled rule and a set of facts, then returns an evaluation result.
+
+The result should contain more than just `true` or `false`. It should also explain why the rule matched or failed.
+
+For example:
+
+```json
+{
+  "matched": false,
+  "reason": {
+    "operator": "ALL",
     "conditions": [
       {
-        "field": "user.is_active",
-        "operator": "EQUALS",
-        "value": true
+        "field": "customer.status",
+        "matched": true
       },
       {
-        "field": "user.email",
-        "operator": "ENDS_WITH",
-        "value": "@company.com"
-      },
-      {
-        "logical_operator": "OR",
-        "conditions": [
-          {
-            "field": "user.role",
-            "operator": "IN",
-            "value": ["ADMIN", "SECURITY_OFFICER"]
-          },
-          {
-            "field": "user.ip_address",
-            "operator": "STARTS_WITH",
-            "value": "10.24."
-          }
-        ]
+        "field": "transaction.amount",
+        "matched": false,
+        "expected": "< 10000000",
+        "actual": 15000000
       }
     ]
   }
 }
-
 ```
 
-### 2. The Fact Hydration Boundary
+This is a simplified example. For nested conditions, the reason should preserve the evaluation tree so we can understand which conditions passed or failed.
 
-Letting the evaluator fetch missing data creates unpredictable latency and can turn a rule into an N+1 query problem. Use a strict two-step boundary:
+The evaluator does not keep business state between requests. It does not modify the rule or the input facts.
 
-1. **Context Hydration:** Gather domain attributes, normalize types, and flatten nested objects into an immutable key-value map.
-2. **Zero-I/O Evaluation:** The evaluator reads only this map; it performs no database or network calls.
+This gives us several benefits:
 
-For example:
+- The evaluator is thread-safe when its inputs are immutable.
+- The same input produces the same result.
+- Unit testing is straightforward.
+- Multiple requests can evaluate the same rule concurrently.
+- Decisions are easier to debug and explain.
+
+The evaluator itself can remain small. Most of the complexity belongs in rule validation, compilation, and management.
+
+## 6. Apply Rule Changes in Near Real Time
+
+One important requirement is that business rule changes should not require an application deployment.
+
+When a business user updates a rule, the system should make the new version available to running application instances as soon as possible.
+
+A practical approach is to compile the new rule and replace the currently active version.
+
+For each application instance, the process looks like this:
+
+1. Receive a new rule definition or update notification.
+2. Validate and compile it into a new immutable AST.
+3. Replace the active AST atomically.
+4. New evaluations use the new version.
+
+The old AST can continue serving requests that were already evaluating it. New requests use the new version.
+
+In a distributed environment, each instance needs to receive the update. A notification mechanism can help propagate changes quickly, while periodic version checking can act as a fallback in case an instance misses a notification.
+
+This means different instances may briefly use different rule versions during propagation. The system should track the active version on each instance and provide visibility into update status.
+
+The important point is that **business rule changes are independent of application deployment and become active in near real time.**
+
+## 7. Rule Management and Versioning
+
+Although the evaluator is stateless, rule management still needs to handle the rule lifecycle.
+
+A simple lifecycle could be:
 
 ```text
-Input User Profile:
-{
-  "user": {
-    "email": "sara@company.com",
-    "role": "ENGINEER",
-    "ip_address": "10.24.8.42",
-    "is_active": true
-  }
-}
-
-Flattened Fact Map:
-"user.email"      -> "sara@company.com"
-"user.role"       -> "ENGINEER"
-"user.ip_address" -> "10.24.8.42"
-"user.is_active"  -> true
-
+Draft
+  |
+  v
+Validate
+  |
+  v
+Preview
+  |
+  v
+Approve
+  |
+  v
+Activate
+  |
+  v
+Monitor
+  |
+  v
+Rollback (if needed)
 ```
 
-Hydration and type normalization remain application responsibilities. The evaluator must never perform lazy lookups.
+Each rule version should be immutable once activated.
 
-### 3. Field-First Lookup and Short-Circuit Evaluation
+This helps us answer important questions:
 
-During evaluation, every leaf condition looks up the target field key from the flattened fact map first ($O(1)$ lookup) before checking the operator or target value. Parent logical nodes use standard short-circuiting—stopping right away on the first `false` child in an `AND` branch, or the first `true` child in an `OR` branch.
+- Which rule version was used for a decision?
+- Who changed the rule?
+- When did the change become active?
+- Why did the engine return a particular decision?
+- Can we restore the previous version?
 
-```text
-function evaluate(node, facts):
-    if node.type == "LOGICAL":
-        if node.operator == "AND":
-            for child in node.children:
-                if evaluate(child, facts) == false:
-                    return false
-            return true
+For applications that evaluate multiple rules, we also need a clear way to combine their results.
 
-        if node.operator == "OR":
-            for child in node.children:
-                if evaluate(child, facts) == true:
-                    return true
-            return false
+For example, we may use priority order, first-match, or deny-overrides. The choice depends on the business requirement and should be defined explicitly.
 
-    if node.type == "CONDITION":
-        // 1. Resolve field from pre-hydrated facts first
-        fact_value = facts.get(node.field)
+## 8. When Does This Approach Fit?
 
-        // 2. Handle missing or null attributes according to policy
-        if fact_value is null:
-            return false
+A stateless rule engine works well when:
 
-        // 3. Guard against unexpected runtime value types
-        if not is_compatible_type(fact_value, node.expected_type):
-            return false
+- Business rules change frequently.
+- Rules are mostly condition-based.
+- Decisions need to be evaluated quickly.
+- Rules need to be managed independently from application releases.
+- Decisions need to be traceable and auditable.
 
-        // 4. Execute type-safe basic operator comparison
-        return compare(fact_value, node.operator, node.value)
+It may not be the best choice for complex workflows, event processing, or systems that require forward-chaining rule execution.
 
-    // Fail closed on unknown AST node types
-    return false
+Not every application needs a full rule engine. Sometimes normal application code is still the simplest solution.
 
-```
+## Conclusion
 
-For Sara's fact map, `is_active` and the company email pass. The role check fails, but the office IP check passes, so the `OR` branch and the top-level `AND` return `true`. If `is_active` were missing, its leaf would fail closed and short-circuit the evaluation.
+A stateless rule engine is a practical way to separate business rules from application code.
 
-## 4 Logical Guardrails for Safe Execution
+Rules can be defined using JSON or an expression language such as CEL. Both formats are converted into a common internal representation and evaluated using a simple stateless function.
 
-Letting policy admins update logic bypasses normal compilation and CI checks, so production use needs four guardrails:
+This keeps the evaluator small while allowing business rules to change independently, take effect in near real time, and provide clear reasons behind each decision.
 
-1. **Publish-time validation:** Reject unknown fields, unsupported operators, incompatible values or types, and excessive nesting.
-2. **Execution sandboxing:** Allow only deterministic comparisons and simple boolean or numeric operations. Block reflection and unbounded loops or comprehensions, and enforce resource and depth limits.
-3. **Missing-value policy:** Missing, `null`, and wrong-type facts must not silently become valid values. Choose an explicit fail-open, fail-closed, or indeterminate result for each domain.
-4. **Immutable versioning:** Never edit an active AST. Compile each policy version into a new object and atomically replace the active pointer. Requests keep reading the old AST safely until the swap completes.
-
-## Policy Lifecycle and Multiple-Rule Decisions
-
-A practical lifecycle separates policy work into explicit stages:
-
-```text
-Draft -> Validate -> Preview -> Approve -> Activate -> Monitor -> Roll Back
-
-```
-
-Drafting restricts schema and operators, validation checks the expression, and preview tests it before activation. Separate permissions for editing, approval, and publication reduce accidental changes. Record the author, approver, version, and activation time.
-
-Keep the previous compiled AST for rollback and retain archived versions according to a documented audit policy. For systems with several active policies, define precedence explicitly—first-match, deny-overrides, allow-overrides, or priority order—and test interactions between rules.
-
-## When This Pattern Fits (and Trade-Offs)
-
-Every architecture involves clear trade-offs. In general, a stateless rule engine is a strong fit when:
-
-* Decisions follow a simple, single-pass boolean check (`(Facts, Policy) -> Boolean`) such as ABAC permissions, eligibility screening, or feature checks.
-* Policies change often enough that waiting for code releases slows down the business.
-* Evaluation runs on low-latency request paths that need fast in-memory execution without external I/O.
-* Every decision must be auditable by saving the exact `policy_code`, `version`, and relevant input facts used at evaluation time.
-
-Audit records may contain PII or security-sensitive facts. Store only what is necessary, apply redaction and least-privilege access, and use bounded retention.
-
-It is usually **not** the right choice when business logic needs multi-pass forward-chaining inferencing (where rule outputs change shared facts to trigger more rules), complex event handling, visual drag-and-drop workflow authoring, or decisions that span long-running human approvals better handled by a workflow engine.
-
-## Final Thoughts
-
-Treating rules as data and evaluation as a pure function lets each layer do what it does best. Policy definitions live as versioned, validated master data, while an immutable in-memory AST evaluates pre-hydrated facts at high speed with zero side effects.
-
-A heavy enterprise BRMS is not always necessary to separate business policy from application code. Matching the engine design to a simple boolean check keeps policy logic testable, auditable, and calm to operate in production.
+The goal is not to build the most powerful rule engine. It is to build one that is simple, predictable, and suitable for the business problems we need to solve.
