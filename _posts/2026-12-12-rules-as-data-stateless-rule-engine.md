@@ -197,6 +197,8 @@ The engine only receives the facts it needs.
 
 It should not call a database, REST API, or external service during evaluation.
 
+Fact hydration should also apply schema-defined normalization before evaluation. For example, case-insensitive identifiers such as email addresses can be canonicalized, and numeric inputs should be converted to their declared types. Invalid types should be rejected rather than silently coerced.
+
 This separation keeps the evaluator simple and predictable. It also makes the engine easier to test because the same facts and rules should always produce the same result.
 
 ## 5. Stateless Rule Evaluation
@@ -204,7 +206,7 @@ This separation keeps the evaluator simple and predictable. It also makes the en
 The evaluator should be a pure function:
 
 ```text
-Evaluate(AST, Facts) -> EvaluationResult
+Evaluate(ImmutableRuleAST, ImmutableFactContext) -> EvaluationResult
 ```
 
 It receives a compiled rule and a set of facts, then returns an evaluation result.
@@ -269,9 +271,13 @@ In a distributed environment, each instance needs to receive the update. A notif
 
 This means different instances may briefly use different rule versions during propagation. The system should track the active version on each instance and provide visibility into update status.
 
+If a requested rule has no active compiled version in memory, the engine should return an explicit configuration error rather than a normal non-match. The caller should fail closed and avoid granting the requested operation.
+
 The important point is that **business rule changes are independent of application deployment and become active in near real time.**
 
 ## 7. Rule Management and Versioning
+
+Runtime safeguards govern how loaded rules are evaluated; a separate lifecycle governs how people change, approve, and activate rules over time.
 
 Although the evaluator is stateless, rule management still needs to handle the rule lifecycle.
 
