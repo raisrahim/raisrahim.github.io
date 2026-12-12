@@ -11,27 +11,23 @@ description: >-
 Designing resilient enterprise platforms, distributed systems, and high-performance backend infrastructure.<br>
 <span class="home-location">Jakarta, Indonesia · Remote · APAC, EU, Middle East</span></p>
 
-{{ site.experience_years }}+ years · Java / Spring Boot · Distributed Systems · Engineering Leadership
-
 ---
 
 ## Selected Engineering Work
 
-- **[Enterprise Authorization Platform](https://github.com/hyundaimotorgroup/hmg-role)** — Local-first hybrid RBAC/ABAC authorization.
-- **[High-Performance IP Geolocation](https://github.com/hyundaimotorgroup/hmg-ipmap)** — Sub-millisecond IP geolocation pipeline.
+- **[Enterprise Authorization Platform](https://github.com/hyundaimotorgroup/hmg-role)** — A local-first hybrid RBAC/ABAC platform that keeps policy evaluation close to the application.
+- **[High-Performance IP Geolocation](https://github.com/hyundaimotorgroup/hmg-ipmap)** — A Valkey-backed pipeline that reduces database dependency for fast, predictable IP lookups.
 
 ## Engineering Philosophy
 
-- Reliability over unnecessary complexity.
-- Architecture driven by business requirements.
-- Measurable performance.
-- Strong engineering ownership.
+- Explicit trade-offs before adding architectural complexity.
+- Operational clarity, recoverability, and reliability.
+- Architecture driven by measurable business requirements.
+- Engineering ownership from design through production.
 
 ## Writing & Technical Insights
 
-- [The Devil’s Advocate in Design Reviews](/devils-advocate-design-reviews.html)
-- [Proactive Caching with the Outbox Pattern](/proactive-caching-outbox-pattern.html)
-- [Decoupling Tenant Reads with Local Snapshots](/decoupling-tenant-reads-with-local-snapshots.html)
+{% include post_list.html limit=4 show_more=true show_more_url="/writing/" show_more_text="View all writing" %}
 
 ## Let’s Connect
 
