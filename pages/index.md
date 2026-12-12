@@ -8,8 +8,8 @@ description: >-
 ---
 
 <p class="home-intro"><strong>Engineering Leader &amp; Senior Software Engineer</strong><br>
-Designing resilient enterprise platforms, distributed systems, and high-performance backend infrastructure.<br>
-<span class="home-location">Jakarta, Indonesia · Remote · APAC, EU, Middle East</span></p>
+15+ years building enterprise software systems and leading engineering teams. Focused on Java, Spring Boot, distributed systems, software architecture, and scalable backend platforms.<br>
+<span class="home-location">Jakarta, Indonesia</span></p>
 
 ---
 
@@ -18,7 +18,7 @@ Designing resilient enterprise platforms, distributed systems, and high-performa
 - **[Enterprise Authorization Platform](https://github.com/hyundaimotorgroup/hmg-role)** — A local-first hybrid RBAC/ABAC platform that keeps policy evaluation close to the application.
 - **[High-Performance IP Geolocation](https://github.com/hyundaimotorgroup/hmg-ipmap)** — A Valkey-backed pipeline that reduces database dependency for fast, predictable IP lookups.
 
-## Engineering Philosophy
+## Engineering Principles
 
 - Explicit trade-offs before adding architectural complexity.
 - Operational clarity, recoverability, and reliability.
