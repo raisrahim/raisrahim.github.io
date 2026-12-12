@@ -124,7 +124,7 @@ This validation should happen before a rule becomes active, not every time the r
 
 JSON is useful for APIs, configuration, and visual rule builders. However, writing deeply nested JSON can become difficult when rules contain many conditions.
 
-An alternative is to support an expression language such as [**Google Common Expression Language (CEL)**](https://cel.dev).
+An alternative is to support an expression language such as [**Common Expression Language (CEL)**](https://cel.dev).
 
 For example, the same business rule can be written as:
 
