@@ -29,7 +29,7 @@ The process has three main steps:
 
 The overall flow looks like this:
 
-![Stateless Rule Engine Architecture](/assets/images/stateless-rule-engine-architecture.svg)
+![Stateless Rule Engine Architecture](/assets/images/rules-as-data-stateless-rule-engine/stateless-rule-engine-architecture.svg)
 
 The important part is that the rule definition can change without changing or redeploying the application code.
 
@@ -126,7 +126,7 @@ The important thing is that CEL does not need to become the rule engine itself.
 
 We can use CEL as an alternative input format and convert its parsed AST into our own canonical AST.
 
-![Canonical AST Pipeline](/assets/images/canonical-ast-pipeline.svg)
+![Canonical AST Pipeline](/assets/images/rules-as-data-stateless-rule-engine/canonical-ast-pipeline.svg)
 
 This approach keeps the internal engine independent from the expression syntax.
 
@@ -142,7 +142,7 @@ For example, a rule may need customer status, transaction amount, account type, 
 
 The application should prepare this information before calling the engine. I call this process **fact hydration**.
 
-![Fact Hydration Flow](/assets/images/fact-hydration-flow.svg)
+![Fact Hydration Flow](/assets/images/rules-as-data-stateless-rule-engine/fact-hydration-flow.svg)
 
 The engine only receives the facts it needs.
 
@@ -236,7 +236,7 @@ Although the evaluator is stateless, rule management still needs to handle the r
 
 A simple lifecycle could be:
 
-![Rule Management and Versioning Lifecycle](/assets/images/rule-lifecycle-flow.svg)
+![Rule Management and Versioning Lifecycle](/assets/images/rules-as-data-stateless-rule-engine/rule-lifecycle-flow.svg)
 
 Each rule version should be immutable once activated.
 

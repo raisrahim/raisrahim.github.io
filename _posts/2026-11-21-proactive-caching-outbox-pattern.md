@@ -30,7 +30,7 @@ Under reactive caching, cache misses are part of normal traffic. Under proactive
 
 To keep both databases in sync without waiting on memory availability during writes, the design uses the **Transactional Outbox Pattern** with the RDBMS as the single commit point.
 
-![Proactive Caching with the Outbox Pattern](/assets/images/proactive-caching-outbox.svg)
+![Proactive Caching with the Outbox Pattern](/assets/images/proactive-caching-outbox-pattern/proactive-caching-outbox.svg)
 
 The flow has three main parts:
 

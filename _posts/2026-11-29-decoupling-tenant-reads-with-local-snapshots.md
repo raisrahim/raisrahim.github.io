@@ -15,7 +15,7 @@ For example, when Tenant A updates a record, the database commits the write and 
 
 ## Architecture
 
-![Decoupling Multi-Tenant Read Availability Architecture](/assets/images/decoupling-tenant-reads-architecture.svg)
+![Decoupling Multi-Tenant Read Availability Architecture](/assets/images/decoupling-tenant-reads-with-local-snapshots/decoupling-tenant-reads-architecture.svg)
 
 Writes land in the primary database, where an outbox or CDC pipeline streams committed changes to a snapshot compiler. The compiler uploads the immutable snapshot payload first and publishes the signed manifest last. Outbox patterns preserve write-and-event ordering inside a single database transaction, while log-based CDC requires explicit offset and retention management.
 
