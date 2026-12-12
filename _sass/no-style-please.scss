@@ -415,10 +415,36 @@ code {
   font-family: monospace;
 }
 
+div.highlighter-rouge {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px var(--shadow);
+  margin: 0.75rem 0;
+  overflow: hidden;
+}
+
+div.highlighter-rouge .highlight {
+  border-radius: inherit;
+}
+
+div.highlighter-rouge pre.highlight {
+  margin: 0;
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+}
+
 div.highlighter-rouge code {
   display: block;
-  overflow-x: auto;
-  white-space: pre-wrap;
+  white-space: pre;
+}
+
+p code,
+li code {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.08em 0.25em;
 }
 
 blockquote {
