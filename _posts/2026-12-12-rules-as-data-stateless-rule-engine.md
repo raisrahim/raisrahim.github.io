@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Rules as Data: Designing a Stateless Rule Engine"
-description: "Why generic BRMS platforms are too heavy for simple boolean checks, and how to design a stateless rule engine that separates policy updates from software releases."
+description: "Why generic BRMS platforms are too heavy for condition-based decisions, and how to design a stateless rule engine that separates policy updates from software releases."
 tags: ["software-engineering", "system-design", "architecture", "rules-engine"]
 ---
 
@@ -29,24 +29,7 @@ The process has three main steps:
 
 The overall flow looks like this:
 
-```text
-Business Rule
-     |
-     v
- Rule Definition
-     |
-     v
-Validation & Compilation
-     |
-     v
- Compiled AST
-     |
-     v
- Stateless Evaluation
-     |
-     v
-Decision + Reason
-```
+![Stateless Rule Engine Architecture](/assets/images/stateless-rule-engine-architecture.svg)
 
 The important part is that the rule definition can change without changing or redeploying the application code.
 
@@ -143,25 +126,7 @@ The important thing is that CEL does not need to become the rule engine itself.
 
 We can use CEL as an alternative input format and convert its parsed AST into our own canonical AST.
 
-```text
-       Rule Definition
-              |
-       +------+------+
-       |             |
-       v             v
-    JSON DSL        CEL
-       |             |
-       v             v
-    Parser       CEL Parser
-       |             |
-       +------+------+
-              |
-              v
-        Canonical AST
-              |
-              v
-       Stateless Engine
-```
+![Canonical AST Pipeline](/assets/images/canonical-ast-pipeline.svg)
 
 This approach keeps the internal engine independent from the expression syntax.
 
@@ -177,27 +142,15 @@ For example, a rule may need customer status, transaction amount, account type, 
 
 The application should prepare this information before calling the engine. I call this process **fact hydration**.
 
-```text
-Application
-    |
-    v
-Load Required Data
-    |
-    v
-Build Facts
-    |
-    v
-Rule Engine
-    |
-    v
-Decision
-```
+![Fact Hydration Flow](/assets/images/fact-hydration-flow.svg)
 
 The engine only receives the facts it needs.
 
 It should not call a database, REST API, or external service during evaluation.
 
 Fact hydration should also apply schema-defined normalization before evaluation. For example, case-insensitive identifiers such as email addresses can be canonicalized, and numeric inputs should be converted to their declared types. Invalid types should be rejected rather than silently coerced.
+
+If a referenced fact is missing or `null`, its condition should evaluate to `false` rather than throwing an error.
 
 This separation keeps the evaluator simple and predictable. It also makes the engine easier to test because the same facts and rules should always produce the same result.
 
@@ -283,27 +236,7 @@ Although the evaluator is stateless, rule management still needs to handle the r
 
 A simple lifecycle could be:
 
-```text
-Draft
-  |
-  v
-Validate
-  |
-  v
-Preview
-  |
-  v
-Approve
-  |
-  v
-Activate
-  |
-  v
-Monitor
-  |
-  v
-Rollback (if needed)
-```
+![Rule Management and Versioning Lifecycle](/assets/images/rule-lifecycle-flow.svg)
 
 Each rule version should be immutable once activated.
 
