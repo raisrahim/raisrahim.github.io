@@ -111,7 +111,7 @@ An alternative is to support an expression language such as [**Common Expression
 
 For example, the same business rule can be written as:
 
-```text
+```cel
 customer.status == "ACTIVE" &&
 (
     customer.group == "TRUSTED" ||

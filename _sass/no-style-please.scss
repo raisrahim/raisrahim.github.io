@@ -466,6 +466,32 @@ div.language-json .highlight {
   }
 }
 
+div.language-cel .highlight {
+  .nv {
+    color: #2563eb;
+  }
+
+  .o {
+    color: #7c3aed;
+  }
+
+  .s2 {
+    color: #b45309;
+  }
+
+  .kc {
+    color: #dc2626;
+  }
+
+  .m {
+    color: #7c3aed;
+  }
+
+  .p {
+    color: #64748b;
+  }
+}
+
 p code,
 li code {
   background: var(--panel);
