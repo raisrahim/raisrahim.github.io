@@ -1,11 +1,10 @@
 entries:
   - title: Home
     url: /
-  - title: Writing
-    url: /writing/
-  - title: Projects
-    url: /projects.html
-    active_url: /projects.html
-  - title: Resume
-    url: /resume.html
-    active_url: /resume.html
+    section: home
+  - title: Archive
+    url: /archive/
+    section: archive
+  - title: About
+    url: /about/
+    section: about

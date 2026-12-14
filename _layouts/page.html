@@ -2,6 +2,10 @@
 layout: default
 ---
 
+{% if page.url contains "/about/" %}
+  <div class="no-print">{% include about-nav.html %}</div>
+{% endif %}
+
 <h1 class="page-title">{{ page.display_title | default: page.title }}</h1>
 
 {{ content }}

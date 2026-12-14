@@ -1,0 +1,5 @@
+<nav class="about-subnav" aria-label="About sections">
+  <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="active" aria-current="page"{% endif %}>Overview</a>
+  <a href="{{ '/about/projects/' | relative_url }}"{% if page.url == '/about/projects/' %} class="active" aria-current="page"{% endif %}>Projects</a>
+  <a href="{{ '/about/resume/' | relative_url }}"{% if page.url == '/about/resume/' %} class="active" aria-current="page"{% endif %}>Resume</a>
+</nav>

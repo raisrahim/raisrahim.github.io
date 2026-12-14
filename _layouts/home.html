@@ -2,9 +2,62 @@
 layout: default
 ---
 
-<h1 class="page-title home-title">{{ page.display_title | default: page.title }}</h1>
+{%- assign latest = site.posts.first -%}
+{% if latest %}
+  <article class="cover-story{% if latest.image %} cover-story-with-image{% endif %}">
+    <div class="cover-story-copy">
+      <p class="cover-eyebrow">LATEST ISSUE · {{ latest.date | date: "%b %-d, %Y" | upcase }} · {% include read-time.html post=latest %}</p>
+      <h1 class="cover-title"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h1>
+      <p class="cover-deck">
+        {% if latest.description %}
+          {{ latest.description | escape }}
+        {% else %}
+          {{ latest.excerpt | strip_html | normalize_whitespace | truncatewords: 45 | escape }}
+        {% endif %}
+      </p>
+      <p class="cover-cta"><a href="{{ latest.url | relative_url }}">Read full article →</a></p>
+    </div>
+    {% if latest.image %}
+      <img class="cover-image" src="{{ latest.image | relative_url }}" alt="{{ latest.title | escape }}">
+    {% endif %}
+  </article>
+{% endif %}
 
-{%-if site.theme_config.show_description-%}
-  <p>{{ site.description }}</p>
-{%-endif-%}
-{{ content }}
+{% if site.posts.size > 1 %}
+  <section class="recent-issues" aria-labelledby="recent-issues-title">
+    <h2 id="recent-issues-title">Recent Issues</h2>
+    <div class="issue-grid">
+      {% for post in site.posts offset: 1 limit: 3 %}
+        <article class="issue-card">
+          <p class="issue-meta">
+            <time class="issue-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+            <span aria-hidden="true">·</span>
+            <span class="read-time">{% include read-time.html post=post %}</span>
+          </p>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          {% if post.description %}
+            <p>{{ post.description | escape }}</p>
+          {% else %}
+            <p>{{ post.excerpt | strip_html | normalize_whitespace | escape }}</p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+    <p class="archive-link"><a href="{{ '/archive/' | relative_url }}">Browse all issues in Archive →</a></p>
+  </section>
+{% endif %}
+
+<aside class="editor-colophon" aria-labelledby="about-author-title">
+  <h2 id="about-author-title">About the Author</h2>
+  <p><strong>Muhammad Rais Rahim</strong> is an Engineering Leader &amp; Senior Software Engineer with {{ site.experience_years | default: "15" }}+ years building distributed systems across enterprise, banking, fintech, insurance, and airport operations.</p>
+  <nav class="colophon-links" aria-label="More about Muhammad and the publication">
+    <a href="{{ '/about/' | relative_url }}">About</a>
+    <a href="{{ '/about/projects/' | relative_url }}">Projects</a>
+    <a href="{{ '/about/resume/' | relative_url }}">Resume</a>
+    <span aria-hidden="true">|</span>
+    <a href="https://github.com/raisrahim">GitHub</a>
+    <a href="https://www.linkedin.com/in/raisrahim">LinkedIn</a>
+    <a href="mailto:rais.gowa@gmail.com">Email</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </nav>
+</aside>

@@ -1,0 +1,26 @@
+{%- assign current_section = "" -%}
+{%- if page.url == "/" -%}
+  {%- assign current_section = "home" -%}
+{%- elsif page.url contains "/about/" -%}
+  {%- assign current_section = "about" -%}
+{%- elsif page.url == "/archive/" or page.date -%}
+  {%- assign current_section = "archive" -%}
+{%- endif -%}
+<header class="site-masthead">
+  <a class="site-brand" href="{{ '/' | relative_url }}">
+    <span class="site-brand-lockup">
+      <img src="{{ site.favicon | relative_url }}" alt="">
+      <span class="site-brand-title">RaisRahim.com</span>
+    </span>
+    <span class="site-brand-subtitle">Notes on distributed systems, architecture, and engineering leadership</span>
+  </a>
+  <nav aria-label="Main navigation">
+    <ul class="site-menu">
+      {%- for item in site.data.menu.entries %}
+        <li>
+          <a href="{{ item.url | relative_url }}"{% if item.section == current_section %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        </li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</header>

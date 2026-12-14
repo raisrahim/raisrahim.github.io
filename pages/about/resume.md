@@ -2,7 +2,7 @@
 layout: page
 title: "Resume | Muhammad Rais Rahim"
 display_title: Resume
-permalink: /resume.html
+permalink: /about/resume/
 description: >-
   Resume of Muhammad Rais Rahim — Engineering Leader & Senior Software Engineer with 15+ years designing low-latency distributed systems, Java and Spring Boot backends, Kafka-based event-driven systems, and multi-region cloud platforms.
 ---
