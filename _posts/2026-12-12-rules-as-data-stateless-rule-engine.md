@@ -2,6 +2,7 @@
 layout: post
 title: "Rules as Data: Designing a Stateless Rule Engine"
 description: "Why generic BRMS platforms are too heavy for condition-based decisions, and how to design a stateless rule engine that separates policy updates from software releases."
+image: /assets/images/rules-as-data-stateless-rule-engine/stateless-rule-engine-architecture.svg
 tags: ["software-engineering", "system-design", "architecture", "rules-engine"]
 ---
 
