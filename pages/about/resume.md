@@ -4,16 +4,16 @@ title: "Resume | Muhammad Rais Rahim"
 display_title: Resume
 permalink: /about/resume/
 description: >-
-  Resume of Muhammad Rais Rahim — Engineering Leader & Senior Software Engineer with 15+ years designing low-latency distributed systems, Java and Spring Boot backends, Kafka-based event-driven systems, and multi-region cloud platforms.
+  Resume of Muhammad Rais Rahim — Lead Software Engineer & Systems Architect with 15+ years building low-latency distributed systems, Java and Spring Boot backends, Kafka event-driven pipelines, and multi-region cloud platforms.
 ---
 
-<span class="page-description resume-download">A career overview covering software architecture, distributed systems, and engineering leadership. [Download PDF](/assets/Muhammad-Rais-Rahim-Resume.pdf).</span>
+<span class="page-description resume-download">A technical overview covering distributed systems, backend architecture, and hands-on engineering delivery. [Download PDF](/assets/Muhammad-Rais-Rahim-Resume.pdf).</span>
 
 ---
 
 ### Muhammad Rais Rahim
 {:.resume-name}
-**Engineering Leader & Senior Software Engineer**<br>
+**Lead Software Engineer & Systems Architect**<br>
 <span class="resume-meta">Jakarta, Indonesia · Remote (APAC, EU, Middle East)</span><br>
 <div class="resume-contact" aria-label="Contact links">
   <a aria-label="Email" title="Email" href="mailto:{{ site.email | escape }}">
@@ -38,7 +38,7 @@ description: >-
 
 ## Summary
 
-**Engineering Leader & Senior Software Engineer** with {{ site.experience_years }}+ years of experience designing and shipping low-latency, fault-tolerant distributed systems across enterprise platforms, banking, fintech, insurance, and airport operations. Proven track record scaling multi-region cloud architectures across APAC, EU, and NA while remaining deeply hands-on in **Java (Spring Boot), event-driven architecture (Kafka), software architecture, and low-latency data stores (Redis, PostgreSQL)**. Bridges technical execution with team leadership and SDLC governance.
+Hands-on software engineer and systems architect with {{ site.experience_years }}+ years building low-latency, fault-tolerant distributed systems across enterprise platforms, banking, fintech, insurance, and airport operations. Experienced in shipping multi-region cloud backends across APAC, EU, and NA using **Java (Spring Boot, Spring Cloud), Apache Kafka, Valkey/Redis, PostgreSQL, and Kubernetes**. Focused on clean architecture, resilient data pipelines, open-source tooling, and pragmatic technical leadership.
 
 ---
 
@@ -46,25 +46,25 @@ description: >-
 
 - **Architecture:** Distributed Systems, Event-Driven Architecture (EDA), Microservices, Modular Monoliths, REST APIs, Outbox Pattern.
 - **Backend:** Java (Spring Boot, Spring Cloud, JavaEE), Apache Kafka, Apache Camel, JPA/Hibernate.
-- **Databases & Caching:** PostgreSQL, Redis, MS SQL Server, Oracle, MySQL.
+- **Databases & Caching:** PostgreSQL, Redis / Valkey, MS SQL Server, Oracle, MySQL.
 - **Cloud & DevOps:** Kubernetes, Docker, AWS (S3), GitLab CI/CD, Linux.
-- **Frontend:** ReactJS, VueJS.
-- **Leadership & Governance:** Hiring & Mentorship, Design Reviews, SDLC Governance, Risk Management.
+- **Frontend:** React, Vue.
+- **Engineering Practices:** System Design Reviews, Async Remote Delivery, AI-Assisted SDLC, Technical Mentorship, Technical Hiring.
 
 ---
 
 ## Experience
 
-### Hyundai AutoEver Indonesia — Head of Global Development Center
+### Hyundai AutoEver Indonesia — Technical Lead, Global Development Center
 *2024 – Present*
 
-- **Multi-Region Platform Architecture:** Designed multi-region enterprise system architectures across APAC, EU, and NA to guarantee high availability and consistent performance across geographical zones.
 - **Open-Source Enterprise Systems:** Architected and implemented Hyundai Motor Group’s first two open-source enterprise projects:
-  - **[hmg-Role](https://github.com/hyundaimotorgroup/hmg-role):** Engineered a local-first hybrid RBAC/ABAC authorization engine embedded in client applications with asynchronous AWS S3 policy synchronization, eliminating network latency on the authorization path and maintaining availability during central server downtime.
+  - **[hmg-Role](https://github.com/hyundaimotorgroup/hmg-role):** Engineered a local-first hybrid RBAC/ABAC authorization engine embedded in client applications with asynchronous AWS S3 policy synchronization, removing network latency from the authorization path and maintaining availability during central server outages.
   - **[hmg-IPMap](https://github.com/hyundaimotorgroup/hmg-ipmap):** Built a sub-millisecond IP geolocation service backed by Valkey, implementing an Outbox-pattern data pipeline to synchronize multi-region updates while decoupling high-traffic reads from the relational database.
-- **Organization Building & Global Liaison:** Founded and scaled the Indonesia engineering center from 0 to 20+ developers supporting Hyundai Motor Group HQ, leading technical hiring assessments, 1-on-1 mentorship, and cross-border alignment with South Korea HQ.
-- **AI-Driven SDLC & Operational Excellence:** Spearheaded end-to-end AI adoption across requirements analysis, functional/technical specifications, test generation, and automated code review, while establishing enterprise operational standards for structured logging, monitoring, alerting, and incident management.
-- **Design Reviews & Knowledge Sharing:** Introduced a ["Devil's Advocate" design review practice](https://raisrahim.com/devils-advocate-design-reviews.html) to stress-test system designs before implementation, alongside regular internal knowledge-sharing sessions to build a continuous sharing culture across the team.
+- **Multi-Region Platform Architecture:** Designed multi-region enterprise system architectures across APAC, EU, and NA to deliver high availability and consistent performance across geographical zones.
+- **AI-Assisted Engineering & Observability:** Integrated AI tooling across requirements analysis, functional/technical specs, test generation, and automated PR reviews, and built operational standards for structured logging, monitoring, alerting, and incident handling.
+- **Design Reviews & Knowledge Sharing:** Introduced a ["Devil's Advocate" design review practice](https://raisrahim.com/devils-advocate-design-reviews.html) to surface failure modes and trade-offs before implementation, alongside regular internal engineering sharing sessions.
+- **Technical Leadership & Team Building:** Built the Indonesia development team from 0 to 20+ engineers supporting Hyundai Motor Group HQ, leading technical hiring assessments, hands-on code/design mentorship, and technical alignment with engineers in South Korea.
 
 ### Hijra Group ([ALAMI Sharia](https://alamisharia.co.id) & [Hijra](https://hijra.id)) — Risk Management Dev Lead
 *2021 – 2024*
@@ -72,7 +72,7 @@ description: >-
 - **Financing Origination System:** Designed and built the end-to-end Financing Origination System from scratch using a modular monolithic architecture (Spring Boot, React) and automated core risk-management workflows.
 - **Real-Time Risk Engine:** Engineered a custom Risk Acceptance Criteria (RAC) evaluation engine using Spring Expression Language (SpEL) for real-time application pre-screening.
 - **Throughput & External Integrations:** Implemented asynchronous queuing and multi-threaded parallel processing for bulk bank transactions, and led enterprise integrations with Pefindo (Credit Bureau), OJK, and fintech data centers.
-- **Team Leadership & Async Workflow:** Led a cross-functional team of 10 engineers across backend, frontend, and QA, establishing an async-first remote working model and rigorous code review standards that improved code quality and reduced production defects.
+- **Async Delivery & Code Quality:** Led a cross-functional remote team of 10 engineers across backend, frontend, and QA, establishing async-first workflows and strict code review standards that lowered production defects.
 
 ### [Connexing.io](https://connexing.io/) — Senior Backend Engineer (Part-Time)
 *2022 – 2024*
@@ -85,12 +85,12 @@ description: >-
 
 - **Mobile & Digital E-Channels:** Led end-to-end development of the bank’s digital e-channel ecosystem—including flagship mobile app **Muamalat DIN**, Retail Internet Banking, and Corporate Cash Management System (CMS)—driving the transition to a high-concurrency microservices backend.
 - **Branch Modernization:** Designed the web-based Branch Delivery System to modernize teller workflows and strengthen transaction security.
-- **National Financial Integrations:** Delivered mission-critical integrations across core banking and national rails, including Ministry of Finance Sukuk investments, real-time utility and identity payments (PLN, Dukcapil), and national clearing modules (SKN, RTGS).
+- **National Financial Integrations:** Delivered core banking and national rail integrations, including Ministry of Finance Sukuk investments, real-time utility and identity payments (PLN, Dukcapil), and national clearing modules (SKN, RTGS).
 
 ### [PT Tokio Marine Life Insurance Indonesia](https://www.tokiomarine.com/id/id/life.html) — IT System Developer
 *2016 – 2017*
 
-- **Microservices Modernization:** Spearheaded the migration from legacy monoliths to Linux-hosted microservices anchored by a central API Gateway, improving system modularity and operational efficiency.
+- **Microservices Modernization:** Led the migration from legacy monoliths to Linux-hosted microservices anchored by a central API Gateway, improving system modularity and operational efficiency.
 - **E-Policy & Bancassurance APIs:** Engineered a multi-threaded batch E-Policy distribution system (JavaEE) and led the broker/bancassurance API integration automating high-volume policy submissions and underwriting workflows.
 - **Engineering Quality Standards:** Standardized automated unit and UI testing (Selenium) alongside centralized error-handling protocols integrated with JIRA.
 
