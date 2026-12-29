@@ -4,10 +4,10 @@ title: "Archive | Muhammad Rais Rahim"
 display_title: Archive
 permalink: /archive/
 description: >-
-  Notes on distributed systems, architecture trade-offs, and engineering leadership.
+  Notes on distributed systems, architecture trade-offs, and engineering.
 ---
 
-<p class="archive-intro">Notes on distributed systems, architecture trade-offs, and engineering leadership. Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
+<p class="archive-intro">Notes on distributed systems, architecture trade-offs, and engineering. Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
 
 <ul class="archive-list">
   {% for post in site.posts %}

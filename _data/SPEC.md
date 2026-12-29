@@ -56,7 +56,7 @@ Create lightweight static redirect pages (using a minimal `_layouts/redirect.htm
 
 ### 4.1 Global Masthead (`_includes/header.html`)
 
-* **Left:** Site brand/wordmark (`RaisRahim.com` or `Muhammad Rais Rahim`) paired with a compact 1-line subtitle: `Principal Software Engineer & Systems Architect`.
+* **Left:** Site brand/wordmark (`RaisRahim.com` or `Muhammad Rais Rahim`) paired with a compact 1-line subtitle: `Lead Software Engineer & Systems Architect`.
 * **Right:** Exactly **3** top-level links:
 * `Home` (`/`)
 * `Archive` (`/archive/`)
@@ -94,7 +94,7 @@ Remove the old bio hero, *Selected Engineering Work*, and *Engineering Philosoph
 3. **Editor's Colophon (Bottom Identity Anchor):**
 * Separated by a subtle top border.
 * Concise 2-sentence bio establishing credibility without dominating the page:
-> **Muhammad Rais Rahim** — Principal Software Engineer & Systems Architect with {{ site.experience_years | default: "15" }}+ years building resilient distributed systems, multi-region platforms, and open-source tools ([hmg-Role](https://github.com/hyundaimotorgroup/hmg-role), [hmg-IPMap](https://github.com/hyundaimotorgroup/hmg-ipmap)).
+> **Muhammad Rais Rahim** — Lead Software Engineer & Systems Architect with {{ site.experience_years | default: "15" }}+ years building resilient distributed systems, multi-region platforms, and open-source tools ([hmg-Role](https://github.com/hyundaimotorgroup/hmg-role), [hmg-IPMap](https://github.com/hyundaimotorgroup/hmg-ipmap)).
 
 
 * Compact link bar:
@@ -105,7 +105,7 @@ Remove the old bio hero, *Selected Engineering Work*, and *Engineering Philosoph
 ### 4.3 Archive Page (`/archive/` — `archive.md`)
 
 * **Front Matter:** `layout: default` (or `page`), `title: "Archive | Muhammad Rais Rahim"`, `permalink: /archive/`.
-* **Header:** `<h1>Archive</h1>` + 1-line intro: `Notes on distributed systems, architecture trade-offs, and engineering leadership. Subscribe via RSS.` (linking `/feed.xml`).
+* **Header:** `<h1>Archive</h1>` + 1-line intro: `Notes on distributed systems, architecture trade-offs, and engineering. Subscribe via RSS.` (linking `/feed.xml`).
 * **Post List:** Chronological list of all `site.posts` separated by faint horizontal borders (`1px solid #e5e7eb`), showing date, linked title, and full `post.description` (no truncation).
 
 ### 4.4 Shared About Sub-Navigation (`_includes/about-nav.html`)
@@ -126,7 +126,7 @@ Render at the top of `/about/`, `/about/projects/`, and `/about/resume/`:
 * **Front Matter:** `layout: default` (or `page`), `title: "About | Muhammad Rais Rahim"`, `permalink: /about/`.
 * Includes `_includes/about-nav.html`.
 * Consolidates:
-* Executive summary & current role (Principal Software Engineer & Systems Architect; leading Hyundai AutoEver Indonesia's Global Development Center across APAC, EU, and NA).
+* Executive summary & current role (Lead Software Engineer & Systems Architect; Technical Lead for Hyundai AutoEver Indonesia's Global Development Center across APAC, EU, and NA).
 * Engineering Philosophy (migrated from the old homepage: reliability over unnecessary complexity, architecture driven by business requirements, measurable performance, strong engineering ownership, "Devil's Advocate" review culture, AI-driven SDLC).
 * Cross-industry footprint (Airport Management Systems, Banking, Fintech, Insurance, Enterprise Platforms) & Core Technology Stack.
 * Explicit callout links to explore [Projects](https://www.google.com/search?q=/about/projects/) and [Resume](https://www.google.com/search?q=/about/resume/).

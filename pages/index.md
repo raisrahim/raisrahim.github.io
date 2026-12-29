@@ -1,8 +1,8 @@
 ---
 layout: home
-title: "Muhammad Rais Rahim | Engineering Leader & Senior Software Engineer"
+title: "Muhammad Rais Rahim | Lead Software Engineer & Systems Architect"
 display_title: Muhammad Rais Rahim
 permalink: /
 description: >-
-  Independent notes on distributed systems, software architecture, and engineering leadership by Muhammad Rais Rahim.
+  Independent notes on distributed systems, software architecture, and engineering by Muhammad Rais Rahim.
 ---

@@ -49,7 +49,7 @@ Hands-on software engineer and systems architect with {{ site.experience_years }
 - **Databases & Caching:** PostgreSQL, Redis / Valkey, MS SQL Server, Oracle, MySQL.
 - **Cloud & DevOps:** Kubernetes, Docker, AWS (S3), GitLab CI/CD, Linux.
 - **Frontend:** React, Vue.
-- **Engineering Practices:** System Design Reviews, Async Remote Delivery, AI-Assisted SDLC, Technical Mentorship, Technical Hiring.
+- **Engineering Practices:** System Design Reviews, Async Remote Delivery, AI-Assisted SDLC, Technical Mentorship, Technical Assessments.
 
 ---
 
@@ -64,7 +64,7 @@ Hands-on software engineer and systems architect with {{ site.experience_years }
 - **Multi-Region Platform Architecture:** Designed multi-region enterprise system architectures across APAC, EU, and NA to deliver high availability and consistent performance across geographical zones.
 - **AI-Assisted Engineering & Observability:** Integrated AI tooling across requirements analysis, functional/technical specs, test generation, and automated PR reviews, and built operational standards for structured logging, monitoring, alerting, and incident handling.
 - **Design Reviews & Knowledge Sharing:** Introduced a ["Devil's Advocate" design review practice](https://raisrahim.com/devils-advocate-design-reviews.html) to surface failure modes and trade-offs before implementation, alongside regular internal engineering sharing sessions.
-- **Technical Leadership & Team Building:** Built the Indonesia development team from 0 to 20+ engineers supporting Hyundai Motor Group HQ, leading technical hiring assessments, hands-on code/design mentorship, and technical alignment with engineers in South Korea.
+- **Technical Leadership & Team Growth:** Helped grow the Indonesia development team from 0 to 20+ engineers supporting Hyundai Motor Group HQ, conducting technical assessments, hands-on code/design mentorship, and technical alignment with engineers in South Korea.
 
 ### Hijra Group ([ALAMI Sharia](https://alamisharia.co.id) & [Hijra](https://hijra.id)) — Risk Management Dev Lead
 *2021 – 2024*

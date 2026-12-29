@@ -1,6 +1,6 @@
 # Muhammad Rais Rahim — Personal Website
 
-[raisrahim.com](https://raisrahim.com) is the personal website, professional portfolio, and writing archive of Muhammad Rais Rahim, a software architect and engineering leader. It features writing about software architecture and engineering, selected open-source projects, and professional background.
+[raisrahim.com](https://raisrahim.com) is the personal website, professional portfolio, and writing archive of Muhammad Rais Rahim, a lead software engineer and systems architect. It features writing about software architecture and engineering, selected open-source projects, and professional background.
 
 The site is built with [Jekyll](https://jekyllrb.com/) and the [no-style-please](https://github.com/riggraz/no-style-please) remote theme, with local layout and style customizations.
 

@@ -4,12 +4,12 @@ title: "About | Muhammad Rais Rahim"
 display_title: About
 permalink: /about/
 description: >-
-  Muhammad Rais Rahim is an Engineering Leader & Senior Software Engineer with 15+ years designing low-latency distributed systems and multi-region cloud platforms.
+  Muhammad Rais Rahim is a Lead Software Engineer & Systems Architect with 15+ years designing low-latency distributed systems and multi-region cloud platforms.
 ---
 
 ## Profile
 
-I’m an **Engineering Leader & Senior Software Engineer** with {{ site.experience_years }}+ years designing and shipping low-latency, fault-tolerant distributed systems. I’m Head of Hyundai AutoEver Indonesia’s Global Development Center, where I’ve designed multi-region enterprise architectures across APAC, EU, and NA. I’m based in Jakarta, Indonesia.
+I’m a **Lead Software Engineer & Systems Architect** with {{ site.experience_years }}+ years designing and shipping low-latency, fault-tolerant distributed systems. At Hyundai AutoEver Indonesia, I work as Technical Lead for the Global Development Center, designing multi-region enterprise architectures across APAC, EU, and NA. I’m based in Jakarta, Indonesia.
 
 My work spans software architecture, Java and Spring Boot, distributed systems, and scalable backend platforms. I have worked across **airport management, banking, fintech, insurance, and enterprise platforms**, building and operating systems with demanding availability, performance, and integration requirements.
 
@@ -29,6 +29,6 @@ My work spans software architecture, Java and Spring Boot, distributed systems, 
 - **Data:** PostgreSQL, Redis, Valkey, MS SQL Server, Oracle, and MySQL.
 - **Cloud & delivery:** Kubernetes, Docker, AWS S3, GitLab CI/CD, and Linux.
 - **Frontend:** ReactJS and VueJS.
-- **Engineering leadership:** Design reviews, SDLC governance, risk management, hiring, and mentorship.
+- **Technical leadership:** Architecture reviews, technical mentorship, engineering standards, and collaborative delivery.
 
 Explore selected [Projects]({{ '/about/projects/' | relative_url }}) or read the [Resume]({{ '/about/resume/' | relative_url }}).
